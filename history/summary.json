@@ -14,9 +14,8 @@
     "timeDay": 0,
     "timeWeek": 0,
     "timeMonth": 0,
-    "timeYear": 310,
+    "timeYear": 311,
     "dailyMinutesDown": {
-      "2025-12-19": 12,
       "2025-12-23": 11,
       "2025-12-24": 18,
       "2025-12-27": 5,
@@ -60,9 +59,8 @@
     "timeDay": 0,
     "timeWeek": 0,
     "timeMonth": 0,
-    "timeYear": 666,
+    "timeYear": 667,
     "dailyMinutesDown": {
-      "2025-12-19": 12,
       "2025-12-23": 11,
       "2025-12-27": 5,
       "2026-01-03": 8,
