@@ -13,6 +13,50 @@ sites:
     url: https://api.sandbox.nevermined.app/
   - name: Nevermined API (Live)
     url: https://api.live.nevermined.app/
+  # Money Harness demo. The same read-only checks as scripts/ci/demo-uptime.mjs in the
+  # moneyharness repository. The console answers 200 for unknown paths, so each check also
+  # matches the content. Upptime tests the regex against the response headers and body.
+  - name: Money Harness Demo (Console)
+    url: https://demo.moneyharness.ai/
+    expectedStatusCodes: [200]
+    __dangerous__body_down_if_text_missing: "<title>Wallet Console"
+    assignees: [eruizgar91]
+  - name: Money Harness Demo (Docs)
+    url: https://demo.moneyharness.ai/docs
+    expectedStatusCodes: [200]
+    __dangerous__body_down_if_regex_missing: '<title>[^<]*Money Harness documentation</title>'
+    assignees: [eruizgar91]
+  - name: Money Harness Demo (Agent Kit)
+    url: https://demo.moneyharness.ai/agent/SHA256SUMS
+    expectedStatusCodes: [200]
+    __dangerous__body_down_if_regex_missing: '\n[0-9a-f]{64} {2}\S+'
+    assignees: [eruizgar91]
+  - name: Money Harness Demo (API Keys)
+    url: https://demo.moneyharness.ai/.well-known/jwks.json
+    expectedStatusCodes: [200]
+    __dangerous__body_down_if_regex_missing: '"keys":\s*\[\s*\{(?=[^}]*"kty":)(?=[^}]*"kid":)'
+    assignees: [eruizgar91]
+  - name: Money Harness Demo (Sign-in Keys)
+    url: https://demo.moneyharness.ai/auth/realms/wallet/protocol/openid-connect/certs
+    expectedStatusCodes: [200]
+    __dangerous__body_down_if_regex_missing: '"keys":\s*\[\s*\{(?=[^}]*"kty":)(?=[^}]*"kid":)'
+    assignees: [eruizgar91]
+  - name: Money Harness Demo (Test Merchant)
+    url: https://shop.demo.moneyharness.ai/healthz
+    expectedStatusCodes: [200]
+    __dangerous__body_down_if_regex_missing: '\r\n\r\nok$'
+    assignees: [eruizgar91]
+  - name: Money Harness Demo (MCP Server)
+    url: https://mcp.demo.moneyharness.ai/healthz
+    expectedStatusCodes: [200]
+    __dangerous__body_down_if_regex_missing: '\r\n\r\nok$'
+    assignees: [eruizgar91]
+  - name: Money Harness Demo (HTTPS Redirect)
+    url: http://demo.moneyharness.ai/
+    maxRedirects: 0
+    expectedStatusCodes: [301, 302, 307, 308]
+    __dangerous__body_down_if_regex_missing: '\r\n[Ll]ocation: https://demo\.moneyharness\.ai(:443)?/\r\n'
+    assignees: [eruizgar91]
 
 # Hourly checks; without this, template updates reset the cron to every 5 minutes.
 workflowSchedule:
