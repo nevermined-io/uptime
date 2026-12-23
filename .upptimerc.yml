@@ -13,8 +13,7 @@ sites:
     url: https://api.sandbox.nevermined.app/
   - name: Nevermined API (Live)
     url: https://api.live.nevermined.app/
-  # Money Harness demo. The same read-only checks as scripts/ci/demo-uptime.mjs in the
-  # moneyharness repository. The console answers 200 for unknown paths, so each check also
+  # Money Harness demo. The console answers 200 for unknown paths, so each check also
   # matches the content. Upptime tests the regex against the response headers and body.
   - name: Money Harness Demo (Console)
     url: https://demo.moneyharness.ai/
