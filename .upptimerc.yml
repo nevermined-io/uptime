@@ -14,6 +14,14 @@ sites:
   - name: Nevermined API (Live)
     url: https://api.live.nevermined.app/
 
+# Hourly checks; without this, template updates reset the cron to every 5 minutes.
+workflowSchedule:
+  uptime: "0 * * * *"
+
+# Repo/org secrets exposed to the Upptime action (GH_PAT is passed separately).
+# Add names here if notifications or private endpoints ever need them.
+secrets: []
+
 status-website:
   cname: status.nevermined.ai
   logoUrl: https://raw.githubusercontent.com/nevermined-io/assets/refs/heads/main/images/app/logo.svg
